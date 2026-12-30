@@ -9,6 +9,7 @@
 - 同一組語言重複使用同一個 session，並讓同組的翻譯依序執行
 - 每次翻譯都有等待上限（預設 30 秒）；連續 3 次逾時就暫停送出，60 秒後再試
 - 判斷一段文字是什麼語言，以及它是否已經是目標語言
+- 帶用語表翻譯：固定某些詞的譯法，翻完檢查有沒有留在譯文裡
 
 ## 安裝
 
@@ -70,6 +71,27 @@ let isAlreadyTarget: Bool = LanguageTag.satisfies(source: "zh-TW", target: "zh-H
 ```
 
 `TranslationEngine` 與 `LanguageDetecting` 是協定，測試時可以換成自己的實作。
+
+## 用語表
+
+專有名詞要固定譯法時，翻譯時帶一份用語表。內容由 App 決定，套件不內建各領域的詞：
+
+```swift
+let shared: Glossary = ["cooldown": "冷卻時間", "raid frames": "團隊框架"]
+let own: Glossary = ["bar": "計時條"]
+let result: GlossaryTranslation = try await engine.translate(
+	"Fix the cooldown bar",
+	from: source,
+	to: target,
+	glossary: .init(stacking: [shared, own])
+)
+print(result.text)
+print(result.missingTerms)
+```
+
+- 可以疊好幾份，同一個詞以後面的為準。
+- 翻譯前先把原文的詞換成指定的譯法，再送進翻譯引擎。大小寫要相同，英文要整個詞相符；`http://`、`https://` 開頭的網址與反引號包住的程式碼不換詞，但仍會一起送翻。
+- 引擎仍可能改寫換好的詞，有換到但沒留住的列在 `missingTerms`；譯文照樣回傳，由 App 決定怎麼處理。
 
 ## 語言包
 
