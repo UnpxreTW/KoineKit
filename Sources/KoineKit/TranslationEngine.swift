@@ -27,4 +27,14 @@ public protocol TranslationEngine {
 		from source: Locale.Language,
 		to target: Locale.Language
 	) async throws -> String
+
+	/// 帶用語表翻譯；沒有自己實作時，用套件提供的「先換詞、翻完檢查」。
+	///
+	/// - Throws: 與 `translate(_:from:to:)` 相同。
+	func translate(
+		_ text: String,
+		from source: Locale.Language,
+		to target: Locale.Language,
+		glossary: Glossary
+	) async throws -> GlossaryTranslation
 }
