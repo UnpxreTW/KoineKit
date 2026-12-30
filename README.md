@@ -91,6 +91,7 @@ print(result.missingTerms)
 
 - 可以疊好幾份，同一個詞以後面的為準。
 - 翻譯前先把原文的詞換成指定的譯法，再送進翻譯引擎。大小寫要相同，英文要整個詞相符；`http://`、`https://` 開頭的網址與反引號包住的程式碼不換詞，但仍會一起送翻。
+- 詞可以逐一設定，在一份文件第一次出現時附上原文，例如「冷卻時間（cooldown）」，預設不附；做法見 `GlossaryTerm.showsSource` 與 `annotatingFirstUses()` 的說明。
 - 引擎仍可能改寫換好的詞，有換到但沒留住的列在 `missingTerms`；譯文照樣回傳，由 App 決定怎麼處理。
 
 ## 語言包

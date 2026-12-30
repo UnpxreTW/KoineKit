@@ -25,6 +25,7 @@ private final class GlossaryTranslationTests {
 			glossary: ["cooldown": "冷卻時間"]
 		)
 		#expect(result.text == "已收到：Fix the 冷卻時間")
+		#expect(result.appliedTerms == [GlossaryTerm(source: "cooldown", target: "冷卻時間")])
 		#expect(result.missingTerms.isEmpty)
 	}
 

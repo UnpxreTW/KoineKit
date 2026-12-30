@@ -26,6 +26,10 @@ extension TranslationEngine {
 	) async throws -> GlossaryTranslation {
 		let substitution: GlossarySubstitution = glossary.substitute(in: text)
 		let translated: String = try await translate(substitution.text, from: source, to: target)
-		return .init(text: translated, missingTerms: substitution.missingTerms(in: translated))
+		return .init(
+			text: translated,
+			appliedTerms: substitution.appliedTerms,
+			missingTerms: substitution.missingTerms(in: translated)
+		)
 	}
 }

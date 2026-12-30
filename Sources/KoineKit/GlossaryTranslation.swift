@@ -12,14 +12,18 @@ public struct GlossaryTranslation: Equatable, Sendable {
 	/// 譯文。
 	public let text: String
 
+	/// 實際換到的詞，依在原文第一次出現的順序，不重複。
+	public let appliedTerms: [GlossaryTerm]
+
 	/// 有換到、但譯文裡找不到的詞；判斷方式見 `GlossarySubstitution.missingTerms(in:)`。
 	///
 	/// - Note: 換好的詞送進翻譯引擎後仍可能被改寫，所以要在翻完後檢查。
 	public let missingTerms: [GlossaryTerm]
 
 	/// 逐欄建立。
-	public init(text: String, missingTerms: [GlossaryTerm]) {
+	public init(text: String, appliedTerms: [GlossaryTerm], missingTerms: [GlossaryTerm]) {
 		self.text = text
+		self.appliedTerms = appliedTerms
 		self.missingTerms = missingTerms
 	}
 }
