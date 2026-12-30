@@ -93,6 +93,16 @@ print(result.missingTerms)
 - 翻譯前先把原文的詞換成指定的譯法，再送進翻譯引擎。大小寫要相同，英文要整個詞相符；`http://`、`https://` 開頭的網址與反引號包住的程式碼不換詞，但仍會一起送翻。
 - 引擎仍可能改寫換好的詞，有換到但沒留住的列在 `missingTerms`；譯文照樣回傳，由 App 決定怎麼處理。
 
+### 台灣用語
+
+譯文是繁體中文時，可以再套一份 `Glossary.taiwanWording`，把引擎寫出的中國用語換成台灣用語，例如「打印」換成「列印」。這份表要自己選用，套在譯文上：
+
+```swift
+let text: String = Glossary.taiwanWording.substitute(in: result.text).text
+```
+
+只收在台灣少有其他意思的詞，單獨的「數據」「網絡」「信息」這類台灣也用的詞不會換。中文沒有詞界，仍可能換錯；產品名稱這類不能動的詞，擋法見 `Glossary.taiwanWording` 的說明。
+
 ## 語言包
 
 要不要下載語言包，取決於裝置，以及 App 是用哪一版 SDK 編的：
