@@ -1,0 +1,36 @@
+# REUSE 設定：批次涵蓋未掛 inline SPDX header 的 manifest / 設定 / 文件 / 資料檔，
+# 以及 .swift 原始碼的 aggregate 保險網（見末節說明）；授權全文見 LICENSES/。
+# 函式庫原始碼（Sources）走 FSL-1.1-ALv2，測試與其餘設定、文件走 Apache-2.0。
+version = 1
+
+[[annotations]]
+path = [
+	".gitattributes",
+	".gitignore",
+	".github/dependabot.yml",
+	"AUTHORS",
+	"Package.swift",
+	"Package.resolved",
+	"README.md",
+	"docs/CODEOWNERS",
+	"docs/SECURITY.md",
+	"Tests/**/__Golden__/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Unpxre (GitHub: UnpxreTW)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# .swift 原始碼每檔皆掛 inline SPDX header（正本）。以下兩節是 aggregate 保險網：
+# reuse-tool 的編碼偵測只取檔案前 2048 bytes，該切點落在 UTF-8 多位元組（CJK 註解）
+# 中間時，部分環境會把整檔誤判為 binary 而跳過 inline header（fsfe/reuse-tool#1244 同類）。
+[[annotations]]
+path = ["Sources/**/*.swift"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Unpxre (GitHub: UnpxreTW)"
+SPDX-License-Identifier = "FSL-1.1-ALv2"
+
+[[annotations]]
+path = ["Tests/**/*.swift"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Unpxre (GitHub: UnpxreTW)"
+SPDX-License-Identifier = "Apache-2.0"

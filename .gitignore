@@ -1,0 +1,24 @@
+.DS_Store
+/.build
+/Packages
+xcuserdata/
+DerivedData/
+.swiftpm/
+*.xcodeproj
+.netrc
+
+# secrets / credentials
+.env
+*.env
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*.certSigningRequest
+id_rsa*
+id_ed25519*
+secrets/
+*credentials*
+
+# 特徵化測試的不符產物（golden 檔本身進 git，只排除 .actual）
+**/__Golden__/**/*.actual.*
