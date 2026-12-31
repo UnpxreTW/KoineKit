@@ -52,6 +52,14 @@ internal enum NumberScanner {
 		}
 	}
 
+	/// 一段文字裡用阿拉伯數字寫的每個數值，時刻與範圍拆開、「萬」乘開；零不算，`8:00` 常寫成 8 點。
+	internal static func amounts(in text: String) -> Set<String> {
+		let amounts: [String] = NumberToken.tokens(in: text)
+			.flatMap(\.parts)
+			.map { $0.amount == 0 ? $0.value : $0.amount.description }
+		return Set(amounts).subtracting(["0"])
+	}
+
 	/// 譯文裡有的數字；「1 萬 5000」分成兩個，加起來的也算。
 	private static func values(in translation: String) -> Set<String> {
 		var values: Set<String> = []
