@@ -8,7 +8,7 @@
 
 import Foundation
 
-/// 單件翻譯超過等待上限仍未返回（`TranslationSessionPool` 的逾時保護觸發）。
+/// 單件翻譯超過等待上限仍未返回（`TranslationSessionPool` 的逾時保護觸發；`TranslationRepairer` 也用它，但不會拋給呼叫端）。
 ///
 /// 語義是「**放棄等待**」而非「已知失敗」——`translationd` 走跨程序往返，被判逾時的那一件仍可能
 /// 在背景跑完，只是結果已無人接收。池同時把該語言對的 session 視為失效、下次呼叫重建。
