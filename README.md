@@ -11,6 +11,7 @@
 - 判斷一段文字是什麼語言，以及它是否已經是目標語言
 - 帶用語表翻譯：固定某些詞的譯法，翻完檢查有沒有留在譯文裡
 - 檢查譯文有沒有看得出來的毛病：混進簡體字或台語漢字、留著沒翻的英文、數字或用語不見（`TranslationInspector`）
+- 把看得出壞掉的段落交給裝置上的 Apple Intelligence 模型修，其他段落保持原樣（`TranslationRepairer`）
 
 ## 安裝
 
@@ -104,6 +105,23 @@ let text: String = Glossary.taiwanWording.substitute(in: result.text).text
 ```
 
 只收在台灣少有其他意思的詞，單獨的「數據」「網絡」「信息」這類台灣也用的詞不會換。中文沒有詞界，仍可能換錯；產品名稱這類不能動的詞，擋法見 `Glossary.taiwanWording` 的說明。
+
+## 修壞掉的段落
+
+譯成繁體中文時，可以把看得出壞掉的段落交給裝置上的 Apple Intelligence 模型修：
+
+```swift
+let drafts: [TranslationDraft] = [.init(source: "Fix the cooldown bar", translation: result)]
+let repaired: [GlossaryTranslation] = await TranslationRepairer().repair(drafts, to: target)
+```
+
+- 只送壞掉的那一段與相關用語，內容不會離開裝置；只有數字不見的不送。
+- 修完再檢查一次；沒有變好，或動到用語、程式碼、網址、阿拉伯數字，就維持原本的譯文。
+- 模型不能用、失敗或逾時，也維持原本的譯文，不會拋錯。
+- 一次呼叫預設最多修 5 段、每段最多等 8 秒，兩個數字都能調。請先顯示原本的譯文，修好再換上。
+- 要附上原文的話，先修再呼叫 `annotatingFirstUses()`。
+
+模型仍可能把意思改錯，檢查只看得出字面上的問題。不呼叫 `TranslationRepairer` 就不會送修。完整條件見它的說明。
 
 ## 語言包
 
