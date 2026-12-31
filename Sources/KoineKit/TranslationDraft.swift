@@ -6,7 +6,7 @@
 //
 //  SPDX-License-Identifier: FSL-1.1-ALv2
 
-/// 一段原文與它的譯文，交給 `TranslationRepairer` 檢查。
+/// 一段原文與它的譯文。
 public struct TranslationDraft: Equatable, Sendable {
 
 	/// 原文；有用語表的話是換詞之前的。
